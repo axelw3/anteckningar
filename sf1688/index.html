@@ -1614,6 +1614,21 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Felkorrektion i linjära koder">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hammingkod" class="md-nav__link">
+    <span class="md-ellipsis">
+      Hammingkod
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
       </ul>
@@ -2814,6 +2829,21 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Felkorrektion i linjära koder">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hammingkod" class="md-nav__link">
+    <span class="md-ellipsis">
+      Hammingkod
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
       </ul>
@@ -3488,6 +3518,7 @@ Ex 2. De jämna heltalen är en delgrupp till <span class="arithmatex">\((\mathb
 <p>Se bokens genomgång av delgrupper till <span class="arithmatex">\(A_4\)</span>.</p>
 <h4 id="normal-delgrupp">Normal delgrupp</h4>
 <p>"Avancerat ämne" -- kan förekomma endast i svårare tentauppgifter.</p>
+<p>En <strong>normal delgrupp</strong> är en grupp, för vilken sidoklasserna <span class="arithmatex">\(gH=Hg\)</span> för alla <span class="arithmatex">\(g\in G\)</span>.</p>
 <h2 id="forelasning-12">Föreläsning 12</h2>
 <h3 id="automorfier">Automorfier</h3>
 <p>Låt <span class="arithmatex">\(\Gamma=(V,\ E)\)</span> vara en graf med <span class="arithmatex">\(V=\{1,2,\dots,n\}\)</span>.</p>
@@ -3540,6 +3571,19 @@ Ex 2. De jämna heltalen är en delgrupp till <span class="arithmatex">\((\mathb
 <p>Låt <span class="arithmatex">\(m_1,\ m_2,\ \dots,\ m_k\)</span> vara positiva, inbördes relativt prima tal. Då har systemet av kongruenser (där alla <span class="arithmatex">\(a_i\in\mathbb Z\)</span>)</p>
 <div class="arithmatex">\[\begin{cases}x&amp;\equiv&amp;a_1&amp;(\text{mod }m_1)\\x&amp;\equiv&amp;a_2&amp;(\text{mod }m_2)\\&amp;&amp;\vdots\\x&amp;\equiv&amp;a_k&amp;(\text{mod }m_k)\end{cases}\]</div>
 <p>exakt en lösning, och denna är unik modulo <span class="arithmatex">\(m=m_1\cdots m_k\)</span>.</p>
+<p><strong>Exempel:</strong> Bestäm det minsta positiva <span class="arithmatex">\(x\in\mathbb Z_+\)</span> så att</p>
+<div class="arithmatex">\[\begin{cases}x\equiv2&amp;\left(\operatorname{mod}5\right)\\x\equiv2&amp;\left(\operatorname{mod}7\right)\\x\equiv4&amp;\left(\operatorname{mod}13\right)\end{cases}\]</div>
+<p><strong>Lösning:</strong> Vi har <span class="arithmatex">\(m=5*7*13=455\)</span>.</p>
+<p>Låt nu <span class="arithmatex">\(M_1=7*13=91,\ M_2=5*13=65,\ M_3=5*7=35\)</span></p>
+<p>Vi löser ekvationerna <span class="arithmatex">\(b_iM_i\equiv1\ \left(\operatorname{mod}m_i\right)\)</span>:</p>
+<ol>
+<li><span class="arithmatex">\(91b_1\equiv_51\implies b_1=1\)</span></li>
+<li><span class="arithmatex">\(65b_2\equiv_71\implies b_2=4\)</span></li>
+<li><span class="arithmatex">\(35b_3\equiv_{13}1\implies b_3=3\)</span></li>
+</ol>
+<p>Vi får då</p>
+<div class="arithmatex">\[x=\sum a_ib_iM_i=2*1*91+2*4*65+4*3*35=1122\equiv_{455}212\]</div>
+<p><strong>Svar:</strong> 212</p>
 </blockquote>
 <p>Vi definierar den "naturliga avbildningen" <span class="arithmatex">\(f:\mathbb Z_m\to\left(\mathbb Z_{m_1}\times\dots\times\mathbb Z_{m_k}\right)\)</span> enligt</p>
 <div class="arithmatex">\[{\lbrack x\rbrack}_m\mapsto\left({\lbrack x\rbrack}_{m_1},\dots,{\lbrack x\rbrack}_{m_k}\right)\]</div>
@@ -3867,7 +3911,7 @@ Specifikt innebär detta att <span class="arithmatex">\(\mathcal C\)</span> skal
 </blockquote>
 <h4 id="felkorrektion-i-linjara-koder">Felkorrektion i linjära koder</h4>
 <blockquote>
-<p><strong>Sats:</strong> En linjär kod <span class="arithmatex">\(\mathcal C\)</span> kan korrigera <em>minst 1 fel</em>, förutsatt att det för <span class="arithmatex">\(H\)</span> gäller att</p>
+<p><strong>Sats 24.4:</strong> En linjär kod <span class="arithmatex">\(\mathcal C\)</span> kan korrigera <em>minst 1 fel</em>, förutsatt att det för <span class="arithmatex">\(H\)</span> gäller att</p>
 <ul>
 <li>ingen kolumn består enbart av 0:or, samt att</li>
 <li>inget kolumnpar är identiskt.</li>
@@ -3876,6 +3920,13 @@ Specifikt innebär detta att <span class="arithmatex">\(\mathcal C\)</span> skal
 <p>Antag att något kodord <span class="arithmatex">\(a\)</span> har vikt <span class="arithmatex">\(w(a)=1\)</span>. Detta medför att <span class="arithmatex">\(Ha^T\)</span> är lika med någon kolumn i <span class="arithmatex">\(H\)</span>. Villkoret vid konstruktion var <span class="arithmatex">\(Ha^T=0^T\)</span>, men då ingen kolumn i <span class="arithmatex">\(H\)</span> är lika med <span class="arithmatex">\(0\)</span> kan vårt antagande inte stämma. Således <span class="arithmatex">\(w_\text{min}\geq2\)</span>.</p>
 <p>Antag nu att något kodord <span class="arithmatex">\(b\)</span> har vikt <span class="arithmatex">\(w(b)=2\)</span>. Beräkning av <span class="arithmatex">\(Hb^T\)</span> ger i detta fall en summa av två kolumner i <span class="arithmatex">\(H\)</span>, vilket med villkoret <span class="arithmatex">\(Hb^T=0^T\)</span> innebär att två kolumner måste vara lika. Då detta inte är fallet (alla kolumner i <span class="arithmatex">\(H\)</span> är unika), kan vårt antagande inte stämma. Således <span class="arithmatex">\(w_\text{min}\geq3\)</span>. &squ;</p>
 </blockquote>
+<h5 id="hammingkod">Hammingkod</h5>
+<p>En <strong>Hammingkod</strong> är en linjär kod som rättar ett fel och som, med hänsyn till detta villkor, har innehåller flest kodord.</p>
+<ul>
+<li>Längd (antal kolumner): <span class="arithmatex">\(n=2^r-1\)</span></li>
+<li>Dimension: <span class="arithmatex">\(k=n-r=2^r-1-r\)</span></li>
+<li>Minimiavstånd: <span class="arithmatex">\(\delta=3\)</span></li>
+</ul>
 
 
 
